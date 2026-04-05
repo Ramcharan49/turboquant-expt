@@ -1,0 +1,12 @@
+torch
+transformers
+huggingface_hub
+safetensors
+numpy
+scipy
+matplotlib
+pandas
+psutil
+pyyaml
+tqdm
+pytest

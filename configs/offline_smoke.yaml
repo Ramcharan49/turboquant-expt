@@ -1,0 +1,51 @@
+model:
+  hf_id: Qwen/Qwen2.5-0.5B-Instruct
+  gguf_path: models/qwen2.5-0.5b-instruct-q4_0.gguf
+  dtype: float16
+  low_cpu_mem_usage: true
+
+runtime:
+  preferred: transformers
+  allow_llamacpp_fallback: true
+
+contexts:
+  - 512
+
+needle:
+  positions:
+    - middle
+  answer_style: exact
+
+prompting:
+  use_chat_template: true
+  token_tolerance: 32
+
+execution:
+  show_progress: true
+  write_partial_results: true
+  fail_fast: false
+
+offline:
+  methods:
+    - tq_prod
+  bits:
+    - 2.5
+  sample_layers: last:4
+
+live:
+  transformers:
+    cache_variants:
+      - dynamic_fp16
+      - quantized_int4
+    max_new_tokens: 24
+    repetitions: 1
+  llamacpp:
+    cache_type_k:
+      - f16
+    cache_type_v:
+      - f16
+
+output:
+  dir: results/smoke
+
+seed: 42
