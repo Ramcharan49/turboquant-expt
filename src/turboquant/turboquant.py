@@ -30,7 +30,8 @@ def compress_vectors(
     queries: np.ndarray | None = None,
     source_bytes_per_value: int | None = None,
 ) -> CompressionResult:
-    arr = np.asarray(vectors, dtype=np.float64)
+    source = np.asarray(vectors)
+    arr = np.asarray(source, dtype=np.float64)
     if arr.ndim != 2:
         raise ValueError("compress_vectors expects a 2D array of shape [n_vectors, dim]")
     if method not in {"tq_mse", "tq_prod"}:
@@ -68,7 +69,8 @@ def compress_vectors(
 
     reconstructed = rotate_vectors(coarse + residual_hat, rotation.T)
 
-    bytes_per_value = source_bytes_per_value or arr.dtype.itemsize
+    # Count source storage, not the float64 working array used for computation.
+    bytes_per_value = source_bytes_per_value or source.dtype.itemsize
     raw_bytes = float(n_vectors * dim * bytes_per_value)
     compressed_bits = (n_vectors * dim * main_bits) + (n_vectors * projected_dim)
     compressed_bytes = compressed_bits / 8.0
